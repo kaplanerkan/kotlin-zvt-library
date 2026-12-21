@@ -117,7 +117,7 @@ Base URL: `http://localhost:8080`
 | `PUT` | `/api/error` | Configure error simulation |
 | `PUT` | `/api/card` | Update simulated card data |
 | `PUT` | `/api/delays` | Configure response delays |
-| `PUT` | `/api/printlines` | Toggle card-receipt print lines on payment (off by default) |
+| `PUT` | `/api/printlines` | Configure receipt output for the TCP client (off by default) |
 | `GET` | `/api/transactions` | List all stored transactions |
 | `GET` | `/api/transactions/last` | Get last transaction |
 | `DELETE` | `/api/transactions` | Clear all transactions |
@@ -179,7 +179,25 @@ the way a printer-less terminal (e.g. hobex link) behaves. Off by default.
 curl -X PUT http://localhost:8080/api/printlines   -H "Content-Type: application/json"   -d '{"enabled": true}'
 ```
 
-Omitting `enabled` toggles the current value.
+Omitting `enabled` toggles the current value. Set it explicitly when changing format or order. The simulator retains those two settings when omitted.
+
+For a two-copy test, enable one of these formats and send a payment over TCP. Reverse that payment immediately using its receipt number. Both successful exchanges send the print data after status information and before completion.
+
+| `format` | Payment | Reversal |
+|---|---|---|
+| `SINGLE` (default) | One neutral slip, as before | No slip |
+| `LINES` | Two labelled `06 D1` slips | Two labelled `06 D1` slips |
+| `BLOCKS` | Two typed `06 D3` slips | Two typed `06 D3` slips |
+
+```bash
+curl -X PUT http://localhost:8080/api/printlines \
+  -H "Content-Type: application/json" \
+  -d '{"enabled":true,"format":"BLOCKS","customerFirst":true}'
+```
+
+The default order is merchant then customer. In `LINES` each copy has a heading and a final-line marker. In `BLOCKS` the first packet of each copy identifies its type via `1F07`. The continuation finishes with attribute `09` inside `25`. This tests clients that must keep the type across packets without relying on headings. See [ZVT 13.13, sections 3.5 and 3.6](https://www.terminalhersteller.de/downloads/PA00P015_13.13_final.pdf#page=136).
+
+These scenarios exercise TCP receipt handling. The simulator still uses its last transaction for the reversal amount. The selected format is a fixture setting and does not simulate printer capability negotiation.
 
 **PUT /api/card — Change simulated card to Visa:**
 ```bash

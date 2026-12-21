@@ -1,5 +1,6 @@
 package com.panda.zvt.simulator.api
 
+import com.panda.zvt.simulator.config.ReceiptFormat
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -49,5 +50,7 @@ data class MessageResponse(
 
 @Serializable
 data class PrintLinesRequest(
-    val enabled: Boolean? = null
+    val enabled: Boolean? = null,
+    val format: ReceiptFormat? = null,
+    val customerFirst: Boolean? = null
 )
