@@ -51,8 +51,13 @@ fun Route.simulatorRoutes(
         // PUT /api/printlines — toggle card-receipt print lines on payment
         put("/printlines") {
             val req = call.receive<PrintLinesRequest>()
-            val updated = req.enabled ?: !state.config.paymentPrintLines
-            state.updateConfig(state.config.copy(paymentPrintLines = updated))
+            val config = state.config
+            val updated = req.enabled ?: !config.paymentPrintLines
+            state.updateConfig(config.copy(
+                paymentPrintLines = updated,
+                receiptFormat = req.format ?: config.receiptFormat,
+                customerFirst = req.customerFirst ?: config.customerFirst
+            ))
             call.respond(MessageResponse("Payment print lines: ${updated}"))
         }
 

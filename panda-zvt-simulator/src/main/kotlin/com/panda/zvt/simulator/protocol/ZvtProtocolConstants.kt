@@ -23,6 +23,7 @@ object ZvtProtocolConstants {
     val RESP_INTERMEDIATE_STATUS = byteArrayOf(0x04, 0xFF.toByte())
     val RESP_ABORT = byteArrayOf(0x06, 0x1E)
     val RESP_PRINT_LINE = byteArrayOf(0x06, 0xD1.toByte())
+    val RESP_PRINT_TEXT_BLOCK = byteArrayOf(0x06, 0xD3.toByte())
 
     // ACK / NACK
     val ACK = byteArrayOf(0x80.toByte(), 0x00, 0x00)

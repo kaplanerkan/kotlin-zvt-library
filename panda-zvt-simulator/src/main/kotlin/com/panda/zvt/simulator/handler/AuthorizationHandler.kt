@@ -1,11 +1,13 @@
 package com.panda.zvt.simulator.handler
 
+import com.panda.zvt.simulator.config.ReceiptFormat
 import com.panda.zvt.simulator.protocol.ApduBuilder
 import com.panda.zvt.simulator.protocol.ApduParser
 import com.panda.zvt.simulator.protocol.ZvtProtocolConstants
 import com.panda.zvt.simulator.response.AmountFormatter
 import com.panda.zvt.simulator.response.IntermediateStatusBuilder
 import com.panda.zvt.simulator.response.PrintLineBuilder
+import com.panda.zvt.simulator.response.ReceiptCopies
 import com.panda.zvt.simulator.response.StatusInfoBuilder
 import com.panda.zvt.simulator.state.SimulatorState
 import com.panda.zvt.simulator.state.StoredTransaction
@@ -49,7 +51,7 @@ class AuthorizationHandler(
         // Terminal without its own printer: send the card receipt to the
         // ECR as print lines (06 D1) before the completion. The closing line
         // carries the last-line attribute so the ECR knows the slip is done.
-        if (config.paymentPrintLines) {
+        if (config.paymentPrintLines && config.receiptFormat == ReceiptFormat.SINGLE) {
             val amountText = AmountFormatter.format(amount, config.currencyCode)
             responses.add(PrintLineBuilder.build(" "))
             responses.add(PrintLineBuilder.build("Terminal-Beleg"))
@@ -62,7 +64,7 @@ class AuthorizationHandler(
         }
 
         // 4. Store transaction
-        store.recordTransaction(StoredTransaction(
+        val transaction = StoredTransaction(
             type = "Payment",
             amount = amount,
             trace = trace,
@@ -70,7 +72,9 @@ class AuthorizationHandler(
             turnover = turnover,
             timestamp = now,
             cardData = config.cardData
-        ))
+        )
+        responses.addAll(ReceiptCopies.build(transaction, config))
+        store.recordTransaction(transaction)
 
         // 5. Completion
         responses.add(ApduBuilder.buildPacket(ZvtProtocolConstants.RESP_COMPLETION))

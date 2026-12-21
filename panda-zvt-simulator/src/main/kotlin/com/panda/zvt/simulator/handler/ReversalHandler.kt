@@ -3,6 +3,7 @@ package com.panda.zvt.simulator.handler
 import com.panda.zvt.simulator.protocol.ApduBuilder
 import com.panda.zvt.simulator.protocol.ApduParser
 import com.panda.zvt.simulator.protocol.ZvtProtocolConstants
+import com.panda.zvt.simulator.response.ReceiptCopies
 import com.panda.zvt.simulator.response.StatusInfoBuilder
 import com.panda.zvt.simulator.state.SimulatorState
 import com.panda.zvt.simulator.state.StoredTransaction
@@ -37,10 +38,12 @@ class ReversalHandler(
 
         responses.add(StatusInfoBuilder.buildPaymentStatusInfo(amount, trace, receipt, turnover, now, config))
 
-        store.recordTransaction(StoredTransaction(
+        val transaction = StoredTransaction(
             type = "Reversal", amount = amount, trace = trace, receipt = receipt,
             turnover = turnover, timestamp = now, cardData = config.cardData
-        ))
+        )
+        responses.addAll(ReceiptCopies.build(transaction, config))
+        store.recordTransaction(transaction)
 
         responses.add(ApduBuilder.buildPacket(ZvtProtocolConstants.RESP_COMPLETION))
         return responses
