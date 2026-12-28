@@ -1,0 +1,8 @@
+java=25.0.4-tem
+gradle=9.7.1
+kotlin=2.4.10
+
+# The Gradle wrapper uses 9.7.1. All modules target JVM 17.
+# Gradle plugins: Android 9.5.3, Kotlin 2.4.10, KSP 2.3.5.
+# Android SDK packages: platforms;android-36 and build-tools;36.0.0.
+# Set ANDROID_HOME or specify sdk.dir in local.properties.

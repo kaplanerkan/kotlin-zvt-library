@@ -1,5 +1,6 @@
 *.iml
 .gradle
+.kotlin/
 /local.properties
 /.idea
 .DS_Store
@@ -11,5 +12,6 @@ local.properties
 /app/build
 /panda-zvt-library/build
 /panda-zvt-simulator/build
+/panda-zvt-simulator/bin/
 .claude/
 *.pdf

@@ -232,11 +232,12 @@ Simulator **ZVT TCP sunucusu** (port 20007) ve **HTTP REST API** (port 8080) ile
 
 | Kategori | Teknoloji | Surum |
 |----------|-----------|-------|
-| Dil | Kotlin | 2.3.10 |
+| Dil | Kotlin | 2.4.10 |
+| Derleme JDK’sı | Temurin | 25 |
 | Min SDK | Android | API 24 (Android 7.0) |
 | Hedef/Derleme SDK | Android | API 36 |
 | JVM Hedefi | Java | 17 |
-| Derleme Sistemi | Gradle (AGP) | 8.13.2 |
+| Derleme Sistemi | Gradle / AGP | 9.7.1 / 9.5.3 |
 | UI Framework | Jetpack Compose (Material 3) | BOM 2025.06.01 |
 | Mimari | MVVM | - |
 | DI Framework | Koin | 4.1.1 |

@@ -232,11 +232,12 @@ The simulator provides a **ZVT TCP server** (port 20007) and an **HTTP REST API*
 
 | Category | Technology | Version |
 |----------|-----------|---------|
-| Language | Kotlin | 2.3.10 |
+| Language | Kotlin | 2.4.10 |
+| Build JDK | Temurin | 25 |
 | Min SDK | Android | API 24 (Android 7.0) |
 | Target/Compile SDK | Android | API 36 |
 | JVM Target | Java | 17 |
-| Build System | Gradle (AGP) | 8.13.2 |
+| Build System | Gradle / AGP | 9.7.1 / 9.5.3 |
 | UI Framework | Jetpack Compose (Material 3) | BOM 2025.06.01 |
 | Architecture | MVVM | - |
 | DI Framework | Koin | 4.1.1 |
