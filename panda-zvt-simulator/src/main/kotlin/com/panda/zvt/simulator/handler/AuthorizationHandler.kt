@@ -25,9 +25,13 @@ class AuthorizationHandler(
         // 1. ACK
         responses.add(ApduBuilder.ack())
 
-        // Check error simulation
-        if (config.errorSimulation.shouldError()) {
-            responses.add(StatusInfoBuilder.buildErrorStatusInfo(config.errorSimulation.getErrorCode(), config))
+        val errorCode = when {
+            state.consumeDecline() -> ZvtProtocolConstants.RC_CREDIT_NOT_SUFFICIENT
+            config.errorSimulation.shouldError() -> config.errorSimulation.getErrorCode()
+            else -> null
+        }
+        if (errorCode != null) {
+            responses.add(StatusInfoBuilder.buildErrorStatusInfo(errorCode, config))
             responses.add(ApduBuilder.buildPacket(ZvtProtocolConstants.RESP_COMPLETION))
             return responses
         }

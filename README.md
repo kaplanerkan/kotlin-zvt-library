@@ -218,6 +218,8 @@ The `panda-zvt-simulator` module simulates a ZVT payment terminal. Develop and t
 
 The simulator provides a **ZVT TCP server** (port 20007) and an **HTTP REST API** (port 8080) with 22 endpoints for configuration, error simulation, and direct operation triggers.
 
+For automated tests, [control the simulator over MCP](docs/simulator-mcp.md) and send payments from your ZVT client.
+
 > See **[Simulator Wiki](https://github.com/kaplanerkan/kotlin-zvt-library/wiki/Simulator)** for full REST API reference, curl examples, error simulation, and architecture.
 
 ## Build

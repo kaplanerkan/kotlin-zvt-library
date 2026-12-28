@@ -40,6 +40,12 @@ jobs:
       - name: Run simulator tests
         run: ./gradlew :panda-zvt-simulator:test
 
+      - name: Test MCP control over ZVT TCP
+        timeout-minutes: 5
+        run: |
+          ./gradlew :panda-zvt-simulator:installDist
+          python3 panda-zvt-simulator/examples/test_mcp.py
+
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug
 

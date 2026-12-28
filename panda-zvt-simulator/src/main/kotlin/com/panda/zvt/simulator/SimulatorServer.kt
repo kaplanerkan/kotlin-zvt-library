@@ -25,7 +25,7 @@ class SimulatorServer(config: SimulatorConfig = SimulatorConfig()) {
         logger.info("Starting ZVT Terminal Simulator...")
         logger.info("Terminal ID: ${state.config.terminalId}")
         logger.info("VU Number: ${state.config.vuNumber}")
-        logger.info("Card: ${state.config.cardData.cardName} (${state.config.cardData.pan})")
+        logger.info("Card: ${state.config.cardData.cardName}")
 
         tcpServer.start(scope)
         httpServer.start()

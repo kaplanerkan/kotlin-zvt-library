@@ -58,6 +58,7 @@ object ZvtProtocolConstants {
     const val RC_CARD_NOT_READABLE: Byte = 0x64
     const val RC_PROCESSING_ERROR: Byte = 0x66
     const val RC_ABORT_VIA_TIMEOUT: Byte = 0x6C
+    const val RC_CREDIT_NOT_SUFFICIENT: Byte = 0x71
     const val RC_CARD_EXPIRED: Byte = 0x78
     const val RC_REVERSAL_NOT_POSSIBLE: Byte = 0xB5.toByte()
     const val RC_SYSTEM_ERROR: Byte = 0xFF.toByte()

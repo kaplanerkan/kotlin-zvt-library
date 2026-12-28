@@ -44,3 +44,7 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.mockk)
 }
+
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
+}

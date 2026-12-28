@@ -12,6 +12,7 @@ class SimulatorState(initialConfig: SimulatorConfig) {
     private val _receiptCounter = AtomicInteger(1)
     private val _turnoverCounter = AtomicInteger(1)
     private val _registered = AtomicBoolean(false)
+    private val declineNext = AtomicBoolean(false)
     private val _busy = AtomicBoolean(false)
 
     var config: SimulatorConfig
@@ -33,7 +34,12 @@ class SimulatorState(initialConfig: SimulatorConfig) {
 
     fun updateConfig(newConfig: SimulatorConfig) { _config.set(newConfig) }
 
+    fun declineNextPayment() = declineNext.set(true)
+    fun isDeclinePending(): Boolean = declineNext.get()
+    internal fun consumeDecline(): Boolean = declineNext.getAndSet(false)
+
     fun reset() {
+        declineNext.set(false)
         _traceCounter.set(1)
         _receiptCounter.set(1)
         _turnoverCounter.set(1)
